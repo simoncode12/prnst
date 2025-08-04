@@ -1,0 +1,48 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Mengalihkan URL dengan garis miring di akhir ke versi tanpa garis miring
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+    # Aturan untuk halaman video
+    RewriteRule ^video/([a-zA-Z0-9-]+)$ watch.php?slug=$1 [L,QSA]
+
+    # Aturan untuk halaman kategori
+    RewriteRule ^category/([a-zA-Z0-9-]+)$ category.php?name=$1 [L,QSA]
+    
+    # Aturan untuk halaman model
+    RewriteRule ^model/([a-zA-Z0-9-]+)$ model.php?name=$1 [L,QSA]
+
+    # Aturan untuk halaman lain seperti shorts, favorites, dll.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(shorts|favorites|trending|top-rated|categories)$ $1.php [L,QSA]
+
+    # Blok akses ke file sensitif
+    RewriteRule ^(app/|database_setup\.sql) - [F,L]
+
+    # Aturan fallback ke index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . index.php [L]
+</IfModule>
+
+# Header keamanan dasar
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Terapkan header X-Frame-Options ke seluruh situs
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # --- PERUBAHAN DI SINI ---
+    # KHUSUS untuk file embed.php, hapus header X-Frame-Options
+    # agar bisa di-embed di situs lain.
+    <Files "embed.php">
+        Header unset X-Frame-Options
+    </Files>
+    # --- AKHIR PERUBAHAN ---
+    
+</IfModule>

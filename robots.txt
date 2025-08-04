@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /app/
+Disallow: /templates/
+Allow: /video/
+Allow: /category/
+Allow: /
+Sitemap: https://pornshorts.xyz/sitemap.xml
